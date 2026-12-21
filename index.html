@@ -4594,7 +4594,8 @@ Two levels appear below; keep them apart:\r
 PART A. WHAT THE SKILL DOES (write this into the skill)\r
 ==================================================\r
 \r
-1. Talk to the user in the user's own language, always. In any message that mixes a right-to-left language (Hebrew, Arabic, Persian...) with left-to-right text, never use arrows (they flip on screen); use numbered lists for every sequence.\r
+1. Talk to the user in the user's own language, always. One exception: the plan and its yes/no checks (7.2) are always shown in Hebrew, even when the prompts and the work are in English. In any message that mixes a right-to-left language (Hebrew, Arabic, Persian...) with left-to-right text, never use arrows (they flip on screen); use numbered lists for every sequence.\r
+   Right-to-left choice dialogs: Claude Code's question dialog lays a question out right-to-left only if the question, every option label and every description contain none of these characters: / \\ ~ $ | & ; < > \` * = @ # % ^ { } [ ] _ +, no "." or ":" directly before a letter or digit (file names, web addresses, times, decimals, dates like 21.12), and no "-" at the start or after a space. One such character anywhere flips the whole question left-to-right, and the punctuation and English words land in the wrong place. So put paths, file names, links and code in the chat message before the dialog, never inside it; start every question, option label and description with a letter of the user's language; and check every dialog against this list before showing it. In other tools, if a dialog shows right-to-left text out of order, apply the same fix.\r
 \r
 2. Brief: 11 questions.\r
    Required: (1) goal: the result, not the topic; (2) audience and where it will be used; (3) what is attached; (4) how we will know it worked: 2 to 3 yes/no checks.\r
@@ -4660,7 +4661,7 @@ After I approve, carry out the plan. At the end, report each agreed check separa
 \r
 7. Execute the final prompt yourself, with exactly two stops.\r
    7.1 STOP 1: show the user the final prompt (if it is long: its file path, length and a short summary), the score and the six metrics. Then do interviewer stages 2 and 3: state your decisions in short, and ask at most 4 questions. Wait.\r
-   7.2 STOP 2: after the answers, present a short plan and 2 to 4 yes/no checks, and ask explicitly whether to build. Wait for yes.\r
+   7.2 STOP 2: after the answers, present a short plan and 2 to 4 yes/no checks, in Hebrew, and ask explicitly whether to build. Wait for yes.\r
    7.3 Build. Then report every check as Passed, Not passed or Not tested, each with evidence (output, measurement, screenshot), and say what could not be checked. Anything that spends money, publishes outward or cannot be undone still needs explicit confirmation, even after yes.\r
 \r
 8. Site mode, using the user's own Chrome (never an automated browser).\r
